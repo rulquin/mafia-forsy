@@ -268,8 +268,38 @@ h2 {
   padding: 6.5rem 1rem 3.5rem;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
+/* Background video: cover penuh area hero, di belakang semua konten */
+.hero__bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;      /* tidak bisa diklik / dipilih */
+  user-select: none;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+/* Overlay gelap: memastikan teks tetap terbaca di atas video */
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.78) 0%,
+    rgba(17, 17, 17, 0.62) 50%,
+    rgba(17, 17, 17, 0.92) 100%
+  );
+}
+
+/* Pendaran merah tengah — menyatu dengan video via blend mode */
 .hero::before {
   content: "";
   position: absolute;
@@ -281,10 +311,14 @@ h2 {
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
 }
 
-.hero > * {
+/* Semua konten hero berada di ATAS video & overlay */
+.hero > *:not(.hero__bg-video):not(.hero__bg-overlay) {
   position: relative;
+  z-index: 2;
 }
 
 .hero__bday-alert {
@@ -2375,4 +2409,85 @@ input[type=search] {
   .sticky-note:hover {
     transform: none;
   }
+}
+/* ============================================================
+   FIX: HERO FULL BACKGROUND VIDEO
+   Tempel di paling bawah style.css — menimpa rule lama.
+   ============================================================ */
+.hero {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+
+/* Video apa pun di dalam .hero → background penuh */
+.hero > video,
+.hero video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  z-index: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  user-select: none;
+  transform: scale(1.08);
+  transform-origin: center;
+  filter: brightness(0.75) contrast(1.05) saturate(1.08) !important;
+}
+
+/* Jika video dibungkus wrapper, keluarkan wrapper dari flex flow */
+.hero > *:has(> video) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+/* Overlay gelap otomatis lewat ::after (tanpa ubah HTML) */
+.hero::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.70) 0%,
+    rgba(17, 17, 17, 0.45) 50%,
+    rgba(17, 17, 17, 0.95) 100%
+  ) !important;
+}
+
+/* Pendaran merah tetap di atas video */
+.hero::before {
+  z-index: 1 !important;
+  mix-blend-mode: screen !important;
+}
+
+/* Konten hero (judul, tombol, statistik) di atas video & overlay */
+.hero > *:not(video):not(:has(> video)):not(.hero__overlay):not(.hero-bg-overlay):not(.hero__bg-overlay) {
+  z-index: 2;
+}
+
+/* Stiker paling atas */
+.hero > .sticker {
+  z-index: 3 !important;
+}
+
+/* Sembunyikan overlay lama agar tidak dobel gelap (::after sudah jadi overlay) */
+.hero > .hero__overlay,
+.hero > .hero-bg-overlay,
+.hero > .hero__bg-overlay {
+  display: none !important;
 }
