@@ -36,7 +36,7 @@
     const list = allMembers.filter(m =>
       (roleFilter === "All" || m.role === roleFilter) &&
       (!q || [m.name, m.nickname, m.role, ...(m.skills || [])].join(" ").toLowerCase().includes(q))
-    );
+    ).sort((a, b) => (a.name || "").localeCompare(b.name || "", "id", { sensitivity: "base" }));
 
     if (visibleMembersCount > list.length) {
       visibleMembersCount = list.length || 8;
@@ -160,7 +160,8 @@
         window.MAFIA_MEMBERS = allMembers;
 
         if (chips) {
-          const roleNames = Array.from(new Set(allMembers.map(m => m.role).filter(Boolean)));
+          const roleNames = Array.from(new Set(allMembers.map(m => m.role).filter(Boolean)))
+            .sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
           renderChips(chips, ["All", ...roleNames], v => {
             roleFilter = v;
             visibleMembersCount = 8;

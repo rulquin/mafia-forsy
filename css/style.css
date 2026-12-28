@@ -568,10 +568,50 @@ h2 {
 .s-blue { background: var(--blue); }
 .s-mint { background: var(--mint); }
 
-.hero__st1 { top: 18%; left: 5%; --r: -6deg; }
-.hero__st2 { top: 18%; right: 6%; --r: 7deg; }
-.hero__st3 { top: 52%; right: 6%; --r: -4deg; }
-.hero__st4 { top: 52%; left: 5%; --r: 4deg; }
+/* ============================================================
+   FIX: STICKER 2 ATAS & 2 BAWAH DI 4 SUDUT HERO
+   ============================================================ */
+
+/* 1. Paksa sticker kembali absolute (kalahkan rule position: relative) */
+.hero > .sticker {
+  position: absolute !important;
+  z-index: 3 !important;
+  pointer-events: none;
+}
+
+/* 2. Dua sticker ATAS (Kiri Atas & Kanan Atas) */
+.hero > .hero__st1 {
+  top: calc(var(--nav-h) + 1.5rem) !important;
+  left: clamp(1rem, 4vw, 3.5rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  --r: -6deg;
+}
+
+.hero > .hero__st2 {
+  top: calc(var(--nav-h) + 1.5rem) !important;
+  right: clamp(1rem, 4vw, 3.5rem) !important;
+  left: auto !important;
+  bottom: auto !important;
+  --r: 7deg;
+}
+
+/* 3. Dua sticker BAWAH (Kiri Bawah & Kanan Bawah) */
+.hero > .hero__st4 {
+  bottom: clamp(1.5rem, 5vh, 3rem) !important;
+  left: clamp(1rem, 4vw, 3.5rem) !important;
+  top: auto !important;
+  right: auto !important;
+  --r: 4deg;
+}
+
+.hero > .hero__st3 {
+  bottom: clamp(1.5rem, 5vh, 3rem) !important;
+  right: clamp(1rem, 4vw, 3.5rem) !important;
+  top: auto !important;
+  left: auto !important;
+  --r: -4deg;
+}
 
 /* ==========================================================================
    Continuous Seamless Marquee (Infinite Running Text)
