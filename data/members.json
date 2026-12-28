@@ -3,10 +3,10 @@
   "members": [
     {
       "id": 1,
-      "name": "Ardi Pratama",
-      "nickname": "Ardi",
+      "name": "Afif Irfan",
+      "nickname": "Ai",
       "role": "The Mastermind",
-      "bio": "Always thinking three steps ahead. Menemukan celah di setiap masalah sistem dan arsitektur data.",
+      "bio": "Sesungguhnya ini adalah tipu dayamu (hai kaum wanita). Tipu dayamu benar-benar hebat. QS. Yusuf: 28, Sesungguhnya tipu daya setan itu lemah. QS. An-Nisa: 76",
       "personality": [
         "Analytical",
         "Calm",
@@ -17,10 +17,10 @@
         "Database",
         "Python"
       ],
-      "quote": "Think first. Build better.",
-      "photo": "",
+      "quote": "Jangan Serius-Serius nanti sakit hati",
+      "photo": "assets/afif.jpeg",
       "social": {
-        "instagram": "https://www.instagram.com/mafia.insystems/",
+        "instagram": "https://www.instagram.com/____ai____13/",
         "linkedin": "#",
         "github": "#"
       }
